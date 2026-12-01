@@ -1,0 +1,203 @@
+{
+  "tool": "sitemap-robots-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T17:50:27.987Z",
+  "target": {
+    "input": "examples/fixture-site",
+    "mode": "local",
+    "origin": "https://example.test"
+  },
+  "reference_date": "2026-12-02",
+  "stale_before": "2024-12-02",
+  "robots": {
+    "source": "robots.txt",
+    "found": true,
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave7/sitemap-robots-auditor/examples/fixture-site/robots.txt",
+    "bytes": 343,
+    "fetch_error": null,
+    "fetch_ms": null,
+    "groups": [
+      {
+        "user_agents": [
+          "*"
+        ],
+        "rules": [
+          {
+            "type": "disallow",
+            "pattern": "/private/"
+          },
+          {
+            "type": "allow",
+            "pattern": "/private/public-page"
+          }
+        ],
+        "crawl_delay": "10"
+      },
+      {
+        "user_agents": [
+          "Googlebot"
+        ],
+        "rules": [
+          {
+            "type": "disallow",
+            "pattern": "/google-only-blocked/"
+          },
+          {
+            "type": "allow",
+            "pattern": "/"
+          }
+        ],
+        "crawl_delay": null
+      }
+    ],
+    "sitemap_lines": [
+      "https://example.test/sitemap.xml",
+      "/relative-sitemap.xml"
+    ],
+    "parse_errors": []
+  },
+  "sitemaps": [
+    {
+      "source": "sitemap-malformed.xml",
+      "declared": true,
+      "status": null,
+      "final_url": "/home/hatch/workspace/agensi-wave7/sitemap-robots-auditor/examples/fixture-site/sitemap-malformed.xml",
+      "bytes": 283,
+      "fetched_ok": true,
+      "fetch_error": null,
+      "fetch_ms": null,
+      "root_element": "urlset",
+      "root_type": "urlset",
+      "well_formed": false,
+      "xml_errors": [
+        {
+          "message": "Mismatched closing tag </urlset> — expected </url>",
+          "line": 10
+        }
+      ],
+      "entry_count": 1,
+      "entries": [
+        {
+          "loc": "https://example.test/",
+          "lastmod": "2026-11-20",
+          "changefreq": null,
+          "priority": null
+        }
+      ]
+    }
+  ],
+  "blocked_details": [],
+  "findings": [
+    {
+      "class": "robots_sitemap_line_not_absolute",
+      "severity": "warning",
+      "subject": "/relative-sitemap.xml",
+      "message": "Sitemap: line \"/relative-sitemap.xml\" is not an absolute URL (skipped for fetching)"
+    },
+    {
+      "class": "crawl_delay_note",
+      "severity": "info",
+      "subject": "*",
+      "message": "Crawl-delay: 10 for * — Google ignores Crawl-delay; some other crawlers honor it"
+    },
+    {
+      "class": "sitemap_malformed_xml",
+      "severity": "critical",
+      "subject": "sitemap-malformed.xml",
+      "message": "XML is not well-formed: Mismatched closing tag </urlset> — expected </url> (line 10)"
+    }
+  ],
+  "counts_by_class": {
+    "robots_missing": 0,
+    "robots_parse_error": 0,
+    "robots_no_sitemap_line": 0,
+    "robots_sitemap_line_not_absolute": 1,
+    "robots_blocks_all": 0,
+    "sitemap_missing": 0,
+    "sitemap_fetch_error": 0,
+    "sitemap_malformed_xml": 1,
+    "sitemap_unknown_root": 0,
+    "sitemap_empty": 0,
+    "sitemap_over_50000": 0,
+    "sitemap_missing_loc": 0,
+    "sitemap_relative_url": 0,
+    "sitemap_offhost_url": 0,
+    "sitemap_blocked_url": 0,
+    "duplicate_url": 0,
+    "future_lastmod": 0,
+    "invalid_lastmod": 0,
+    "stale_lastmod": 0,
+    "invalid_changefreq": 0,
+    "invalid_priority": 0,
+    "query_string_url": 0,
+    "non_https_url": 0,
+    "crawl_delay_note": 1,
+    "nested_sitemap_index": 0
+  },
+  "score": {
+    "value": 77,
+    "max": 100,
+    "total_deducted": 23,
+    "deductions": [
+      {
+        "class": "robots_sitemap_line_not_absolute",
+        "label": "Sitemap: line is not an absolute URL",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 6,
+        "deducted": 3
+      },
+      {
+        "class": "sitemap_malformed_xml",
+        "label": "Sitemap XML is not well-formed",
+        "count": 1,
+        "per_unit": 20,
+        "cap": 20,
+        "deducted": 20
+      },
+      {
+        "class": "crawl_delay_note",
+        "label": "Crawl-delay present (ignored by Google; honored by some crawlers)",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      }
+    ]
+  },
+  "summary": {
+    "score": 77,
+    "critical_findings": 1,
+    "warning_findings": 1,
+    "info_findings": 1,
+    "robots_found": true,
+    "robots_group_count": 2,
+    "robots_rule_count": 4,
+    "robots_sitemap_line_count": 2,
+    "sitemap_files_loaded": 1,
+    "sitemap_files_attempted": 1,
+    "total_url_entries": 1,
+    "unique_urls": 1,
+    "duplicate_extra_count": 0,
+    "blocked_for_star_count": 0,
+    "blocked_for_googlebot_count": 0,
+    "blocked_any_count": 0,
+    "relative_url_count": 0,
+    "offhost_url_count": 0,
+    "missing_loc_count": 0,
+    "query_string_url_count": 0,
+    "non_https_url_count": 0,
+    "future_lastmod_count": 0,
+    "stale_lastmod_count": 0,
+    "invalid_lastmod_count": 0,
+    "invalid_changefreq_count": 0,
+    "invalid_priority_count": 0,
+    "malformed_sitemap_count": 1,
+    "over_limit_sitemap_count": 0,
+    "max_urls_in_one_sitemap": 1,
+    "url_limit": 50000
+  },
+  "notes": [],
+  "exit_code": 1
+}

@@ -1,0 +1,190 @@
+PASS  fixture score (got 64, want 64)
+PASS  fixture entries (got 14, want 14)
+PASS  fixture unique (got 13, want 13)
+PASS  fixture blocked * (got 1, want 1)
+PASS  fixture blocked Googlebot (got 1, want 1)
+PASS  fixture blocked any (got 2, want 2)
+PASS  fixture duplicates (got 1, want 1)
+PASS  fixture future lastmod (got 1, want 1)
+PASS  fixture relative (got 1, want 1)
+PASS  fixture offhost (got 1, want 1)
+PASS  fixture query (got 1, want 1)
+PASS  fixture non-https (got 1, want 1)
+PASS  fixture stale (got 1, want 1)
+PASS  fixture invalid lastmod (got 1, want 1)
+PASS  fixture invalid changefreq (got 1, want 1)
+PASS  fixture invalid priority (got 1, want 1)
+PASS  fixture sitemap-line-not-absolute (got 1, want 1)
+PASS  fixture crawl-delay note (got 1, want 1)
+PASS  fixture groups (got 2, want 2)
+PASS  fixture rules (got 4, want 4)
+PASS  fixture sitemap lines (got 2, want 2)
+PASS  fixture criticals (got 4, want 4)
+PASS  fixture warnings (got 8, want 8)
+PASS  fixture infos (got 2, want 2)
+PASS  fixture exit (got 1, want 1)
+PASS  fixture Allow override NOT blocked
+PASS  EXPECTED.md states 64/100
+PASS  malformed score (got 77, want 77)
+PASS  malformed count (got 1, want 1)
+PASS  malformed recovered entries (got 1, want 1)
+PASS  malformed well_formed false (got false, want false)
+PASS  malformed error line 10 (got 10, want 10)
+PASS  malformed exit (got 1, want 1)
+PASS  EXPECTED.md states 77/100
+PASS  hashnode score (got 100, want 100)
+PASS  hashnode URLs (got 5, want 5)
+PASS  hashnode blocked 0 (got 0, want 0)
+PASS  hashnode dup 0 (got 0, want 0)
+PASS  hashnode robots 200 (got 200, want 200)
+PASS  hashnode exit 0 (got 0, want 0)
+PASS  agensi score (got 100, want 100)
+PASS  agensi total URLs (got 43587, want 43587)
+PASS  agensi unique URLs (got 43587, want 43587)
+PASS  agensi blocked 0 (got 0, want 0)
+PASS  agensi robots rules (got 13, want 13)
+PASS  agensi sitemaps loaded (got 7, want 7)
+PASS  agensi max per sitemap (got 35380, want 35380)
+PASS  agensi skills headroom arithmetic (got 14620, want 14620)
+PASS  agensi urlset entries sum to total (got 43587, want 43587)
+PASS  agensi index children (got 6, want 6)
+PASS  agensi index fetch_ms (got 21711, want 21711)
+PASS  agensi fastest child (tools) (got 748, want 748)
+PASS  agensi second-fastest child (got 20546, want 20546)
+PASS  agensi slowest child (got 23393, want 23393)
+PASS  agensi exit 0 (got 0, want 0)
+PASS  agensi first-run score (got 90, want 90)
+PASS  agensi first-run URLs (got 8207, want 8207)
+PASS  agensi first-run skills HTTP 502 (got 502, want 502)
+PASS  agensi first-run skills not loaded (got false, want false)
+PASS  fixture deductions sum (got 36, want 36)
+PASS  fixture score = 100 - deductions (got 64, want 64)
+PASS  fixture per-class deduction arithmetic (min(cap, count*per))
+PASS  malformed deductions sum (got 23, want 23)
+PASS  malformed score = 100 - deductions (got 77, want 77)
+PASS  malformed per-class deduction arithmetic (min(cap, count*per))
+PASS  hashnode deductions sum (got 0, want 0)
+PASS  hashnode score = 100 - deductions (got 100, want 100)
+PASS  hashnode per-class deduction arithmetic (min(cap, count*per))
+PASS  agensi deductions sum (got 0, want 0)
+PASS  agensi score = 100 - deductions (got 100, want 100)
+PASS  agensi per-class deduction arithmetic (min(cap, count*per))
+PASS  agensiFirst deductions sum (got 10, want 10)
+PASS  agensiFirst score = 100 - deductions (got 90, want 90)
+PASS  agensiFirst per-class deduction arithmetic (min(cap, count*per))
+PASS  SKILL fixture score contains "64/100"
+PASS  SKILL malformed score contains "77/100"
+PASS  SKILL agensi URLs contains "43,587"
+PASS  SKILL skills count contains "35,380"
+PASS  SKILL headroom contains "14,620"
+PASS  SKILL index fetch_ms contains "21,711 ms"
+PASS  SKILL child fetch range contains "20,546–23,393 ms"
+PASS  SKILL first-run score contains "90/100"
+PASS  SKILL first-run URLs contains "8,207"
+PASS  SKILL 502 contains "HTTP 502"
+PASS  SUBMIT agensi URLs contains "43,587"
+PASS  SUBMIT skills count contains "35,380"
+PASS  SUBMIT fixture contains "64/100"
+PASS  SUBMIT malformed contains "77/100"
+PASS  SUBMIT first-run contains "90/100"
+PASS  README agensi URLs contains "43,587"
+PASS  README fixture contains "64/100"
+PASS  README first-run contains "90/100"
+PASS  examples/fixture-run.txt SCORE matches JSON (64)
+PASS  examples/fixture-run.txt URL total matches JSON (14)
+PASS  examples/fixture-run.txt blocked-any matches JSON (2)
+PASS  examples/fixture-malformed-run.txt SCORE matches JSON (77)
+PASS  examples/fixture-malformed-run.txt URL total matches JSON (1)
+PASS  examples/fixture-malformed-run.txt blocked-any matches JSON (0)
+PASS  examples/real-run-hashnode.txt SCORE matches JSON (100)
+PASS  examples/real-run-hashnode.txt URL total matches JSON (5)
+PASS  examples/real-run-hashnode.txt blocked-any matches JSON (0)
+PASS  examples/real-run-agensi.txt SCORE matches JSON (100)
+PASS  examples/real-run-agensi.txt URL total matches JSON (43587)
+PASS  examples/real-run-agensi.txt blocked-any matches JSON (0)
+PASS  examples/real-run-agensi-first-502.txt SCORE matches JSON (90)
+PASS  examples/real-run-agensi-first-502.txt URL total matches JSON (8207)
+PASS  examples/real-run-agensi-first-502.txt blocked-any matches JSON (0)
+PASS  title length 50 (got 50, want 50)
+PASS  title ≤60
+PASS  SUBMIT contains title
+short description length: 214
+PASS  short description ≤300
+PASS  SUBMIT contains short description verbatim
+PASS  parsed 25 scoring classes from audit.mjs
+PASS  SKILL scoring table has row for robots_missing
+PASS  SKILL row robots_missing: per=10 severity=warning (row: | robots.txt not found | warning | −10 | −10 |)
+PASS  SKILL row robots_missing: cap=10
+PASS  SKILL scoring table has row for robots_parse_error
+PASS  SKILL row robots_parse_error: per=2 severity=warning (row: | robots.txt parse errors | warning | −2 | −6 |)
+PASS  SKILL row robots_parse_error: cap=6
+PASS  SKILL scoring table has row for robots_no_sitemap_line
+PASS  SKILL row robots_no_sitemap_line: per=5 severity=warning (row: | robots.txt declares no `Sitemap:` line | warning | −5 | −5 |)
+PASS  SKILL row robots_no_sitemap_line: cap=5
+PASS  SKILL scoring table has row for robots_sitemap_line_not_absolute
+PASS  SKILL row robots_sitemap_line_not_absolute: per=3 severity=warning (row: | Non-absolute `Sitemap:` line | warning | −3 | −6 |)
+PASS  SKILL row robots_sitemap_line_not_absolute: cap=6
+PASS  SKILL scoring table has row for robots_blocks_all
+PASS  SKILL row robots_blocks_all: per=15 severity=critical (row: | robots.txt blocks all crawlers (`Disallow: /` for `*`) | critical | −15 | −15 |)
+PASS  SKILL row robots_blocks_all: cap=15
+PASS  SKILL scoring table has row for sitemap_missing
+PASS  SKILL row sitemap_missing: per=20 severity=critical (row: | No sitemap found at all | critical | −20 | −20 |)
+PASS  SKILL row sitemap_missing: cap=20
+PASS  SKILL scoring table has row for sitemap_fetch_error
+PASS  SKILL row sitemap_fetch_error: per=10 severity=critical (row: | Declared sitemap could not be fetched | critical | −10 | −20 |)
+PASS  SKILL row sitemap_fetch_error: cap=20
+PASS  SKILL scoring table has row for sitemap_malformed_xml
+PASS  SKILL row sitemap_malformed_xml: per=20 severity=critical (row: | Sitemap XML not well-formed | critical | −20 | −20 |)
+PASS  SKILL row sitemap_malformed_xml: cap=20
+PASS  SKILL scoring table has row for sitemap_unknown_root
+PASS  SKILL row sitemap_unknown_root: per=10 severity=critical (row: | Sitemap root neither urlset nor sitemapindex | critical | −10 | −10 |)
+PASS  SKILL row sitemap_unknown_root: cap=10
+PASS  SKILL scoring table has row for sitemap_empty
+PASS  SKILL row sitemap_empty: per=10 severity=warning (row: | Sitemap contains zero entries | warning | −10 | −10 |)
+PASS  SKILL row sitemap_empty: cap=10
+PASS  SKILL scoring table has row for sitemap_over_50000
+PASS  SKILL row sitemap_over_50000: per=15 severity=critical (row: | Sitemap over the 50,000-URL limit | critical | −15 | −15 |)
+PASS  SKILL row sitemap_over_50000: cap=15
+PASS  SKILL scoring table has row for sitemap_missing_loc
+PASS  SKILL row sitemap_missing_loc: per=4 severity=critical (row: | Sitemap entry without `<loc>` | critical | −4 | −16 |)
+PASS  SKILL row sitemap_missing_loc: cap=16
+PASS  SKILL scoring table has row for sitemap_relative_url
+PASS  SKILL row sitemap_relative_url: per=4 severity=critical (row: | `<loc>` not an absolute URL | critical | −4 | −16 |)
+PASS  SKILL row sitemap_relative_url: cap=16
+PASS  SKILL scoring table has row for sitemap_offhost_url
+PASS  SKILL row sitemap_offhost_url: per=4 severity=critical (row: | `<loc>` on a different host | critical | −4 | −16 |)
+PASS  SKILL row sitemap_offhost_url: cap=16
+PASS  SKILL scoring table has row for sitemap_blocked_url
+PASS  SKILL row sitemap_blocked_url: per=5 severity=critical (row: | Sitemap URL blocked by robots.txt | critical | −5 | −25 |)
+PASS  SKILL row sitemap_blocked_url: cap=25
+PASS  SKILL scoring table has row for duplicate_url
+PASS  SKILL row duplicate_url: per=2 severity=warning (row: | Duplicate URLs (extra occurrences) | warning | −2 | −10 |)
+PASS  SKILL row duplicate_url: cap=10
+PASS  SKILL scoring table has row for future_lastmod
+PASS  SKILL row future_lastmod: per=3 severity=warning (row: | Future-dated lastmod | warning | −3 | −9 |)
+PASS  SKILL row future_lastmod: cap=9
+PASS  SKILL scoring table has row for invalid_lastmod
+PASS  SKILL row invalid_lastmod: per=2 severity=warning (row: | Invalid lastmod | warning | −2 | −6 |)
+PASS  SKILL row invalid_lastmod: cap=6
+PASS  SKILL scoring table has row for stale_lastmod
+PASS  SKILL row stale_lastmod: per=1 severity=info (row: | Stale lastmod (>2 years) | info | −1 | −5 |)
+PASS  SKILL row stale_lastmod: cap=5
+PASS  SKILL scoring table has row for invalid_changefreq
+PASS  SKILL row invalid_changefreq: per=1 severity=warning (row: | Invalid changefreq | warning | −1 | −4 |)
+PASS  SKILL row invalid_changefreq: cap=4
+PASS  SKILL scoring table has row for invalid_priority
+PASS  SKILL row invalid_priority: per=1 severity=warning (row: | Invalid priority | warning | −1 | −4 |)
+PASS  SKILL row invalid_priority: cap=4
+PASS  SKILL scoring table has row for query_string_url
+PASS  SKILL row query_string_url: per=2 severity=warning (row: | Query-string URLs | warning | −2 | −8 |)
+PASS  SKILL row query_string_url: cap=8
+PASS  SKILL scoring table has row for non_https_url
+PASS  SKILL row non_https_url: per=3 severity=warning (row: | Non-HTTPS URLs on an https site | warning | −3 | −9 |)
+PASS  SKILL row non_https_url: cap=9
+PASS  SKILL scoring table has row for crawl_delay_note
+PASS  SKILL row crawl_delay_note: per=0 severity=info (row: | Crawl-delay present | info | 0 | 0 |)
+PASS  logo width 512 (got 512, want 512)
+PASS  logo height 512 (got 512, want 512)
+PASS  logo is PNG
+
+ALL CHECKS PASSED

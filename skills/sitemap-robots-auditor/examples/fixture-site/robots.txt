@@ -1,0 +1,13 @@
+# Fixture robots.txt for the Sitemap & Robots Auditor.
+# Planted defects are listed in EXPECTED.md — do not "fix" this file.
+User-agent: *
+Disallow: /private/
+Allow: /private/public-page
+Crawl-delay: 10
+
+User-agent: Googlebot
+Disallow: /google-only-blocked/
+Allow: /
+
+Sitemap: https://example.test/sitemap.xml
+Sitemap: /relative-sitemap.xml

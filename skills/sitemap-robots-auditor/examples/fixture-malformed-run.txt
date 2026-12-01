@@ -1,0 +1,45 @@
+SITEMAP & ROBOTS AUDIT — https://example.test
+Mode: local | Reference date: 2026-12-02 | Auditor v1.0.0
+
+SCORE: 77/100
+Findings: 1 critical, 1 warning, 1 info
+
+ROBOTS.TXT
+  Found: yes — robots.txt
+  Groups: 2 | Allow/Disallow rules: 4 | Sitemap: lines: 2
+    - *: Disallow: /private/; Allow: /private/public-page; Crawl-delay: 10
+    - Googlebot: Disallow: /google-only-blocked/; Allow: /
+    Sitemap: https://example.test/sitemap.xml
+    Sitemap: /relative-sitemap.xml
+
+SITEMAPS
+  - sitemap-malformed.xml: root <urlset> (urlset), well-formed: NO, entries: 1, headroom to 50,000 limit: 49999
+      XML error (line 10): Mismatched closing tag </urlset> — expected </url>
+  URL entries total: 1 | Unique URLs: 1 | Duplicate extra occurrences: 0
+
+CROSS-CHECKS (sitemap vs robots)
+  Blocked by robots for * : 0
+  Blocked by robots for Googlebot: 0
+  Blocked for at least one of them (distinct URLs): 0
+  Relative/invalid <loc>: 0 | Off-host <loc>: 0 | Missing <loc>: 0
+  Query-string URLs: 0 | Non-HTTPS URLs: 0
+  lastmod — future: 0, stale (>2y): 0, invalid: 0
+  changefreq invalid: 0 | priority invalid: 0
+
+FINDINGS
+  [CRITICAL] Sitemap XML is not well-formed — count 1
+      sitemap-malformed.xml — XML is not well-formed: Mismatched closing tag </urlset> — expected </url> (line 10)
+      Fix: Fix the XML so it parses (match every opening tag, escape & as &amp;). Search engines discard malformed sitemaps wholesale.
+  [WARNING] Sitemap: line is not an absolute URL — count 1
+      /relative-sitemap.xml — Sitemap: line "/relative-sitemap.xml" is not an absolute URL (skipped for fetching)
+      Fix: Sitemap: lines must be absolute URLs (scheme + host + path), not relative paths.
+  [INFO] Crawl-delay present (ignored by Google; honored by some crawlers) — count 1
+      * — Crawl-delay: 10 for * — Google ignores Crawl-delay; some other crawlers honor it
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -3  Sitemap: line is not an absolute URL (1 × 3, cap 6)
+  -20  Sitemap XML is not well-formed (1 × 20, cap 20)
+  -0  Crawl-delay present (ignored by Google; honored by some crawlers) (1 × 0, cap 0)
+  Total deducted: 23 → Score 77/100
+
+VERDICT: Critical findings present (exit 1). Fix the critical items first — they directly block or waste indexing.

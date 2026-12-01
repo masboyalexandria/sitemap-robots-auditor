@@ -1,0 +1,85 @@
+SITEMAP & ROBOTS AUDIT — https://example.test
+Mode: local | Reference date: 2026-12-02 | Auditor v1.0.0
+
+SCORE: 64/100
+Findings: 4 critical, 8 warning, 2 info
+
+ROBOTS.TXT
+  Found: yes — robots.txt
+  Groups: 2 | Allow/Disallow rules: 4 | Sitemap: lines: 2
+    - *: Disallow: /private/; Allow: /private/public-page; Crawl-delay: 10
+    - Googlebot: Disallow: /google-only-blocked/; Allow: /
+    Sitemap: https://example.test/sitemap.xml
+    Sitemap: /relative-sitemap.xml
+
+SITEMAPS
+  - sitemap.xml: root <urlset> (urlset), well-formed: yes, entries: 14, headroom to 50,000 limit: 49986
+  URL entries total: 14 | Unique URLs: 13 | Duplicate extra occurrences: 1
+
+CROSS-CHECKS (sitemap vs robots)
+  Blocked by robots for * : 1
+  Blocked by robots for Googlebot: 1
+  Blocked for at least one of them (distinct URLs): 2
+  Relative/invalid <loc>: 1 | Off-host <loc>: 1 | Missing <loc>: 0
+  Query-string URLs: 1 | Non-HTTPS URLs: 1
+  lastmod — future: 1, stale (>2y): 1, invalid: 1
+  changefreq invalid: 1 | priority invalid: 1
+
+FINDINGS
+  [CRITICAL] Sitemap URL is blocked by robots.txt — count 2
+      https://example.test/private/secret-page — Listed in sitemap but blocked by robots.txt for * (rule "Disallow: /private/")
+      https://example.test/google-only-blocked/page — Listed in sitemap but blocked by robots.txt for Googlebot (rule "Disallow: /google-only-blocked/")
+      Fix: Remove the URL from the sitemap or relax the robots rule — listing a blocked URL wastes crawl budget and the page cannot be indexed from that signal.
+  [CRITICAL] Sitemap <loc> is not an absolute URL — count 1
+      /relative-page — Sitemap <loc> "/relative-page" is not an absolute http(s) URL
+      Fix: Make every <loc> a full absolute URL including scheme and host — the sitemap protocol requires it.
+  [CRITICAL] Sitemap <loc> points to a different host — count 1
+      https://other.example.net/off-host — Sitemap <loc> host "other.example.net" differs from site host "example.test"
+      Fix: Sitemaps may only list URLs on the same host (unless cross-submission is verified). Move the URL to that host's sitemap or drop it.
+  [WARNING] Sitemap: line is not an absolute URL — count 1
+      /relative-sitemap.xml — Sitemap: line "/relative-sitemap.xml" is not an absolute URL (skipped for fetching)
+      Fix: Sitemap: lines must be absolute URLs (scheme + host + path), not relative paths.
+  [WARNING] Duplicate sitemap URLs (extra occurrences) — count 1
+      https://example.test/about — URL appears 2 times across the sitemap(s) (extra occurrence 1 of 1)
+      Fix: Deduplicate the sitemap — repeats add no signal and can mask real coverage gaps.
+  [WARNING] lastmod dated in the future — count 1
+      https://example.test/future-page — lastmod 2099-01-01 is after the reference date 2026-12-02
+      Fix: lastmod must be the real last-change date. Future dates teach crawlers to distrust your lastmod entirely.
+  [WARNING] Sitemap URL carries a query string (crawl-trap risk) — count 1
+      https://example.test/search?q=shoes — Sitemap URL carries query string "?q=shoes"
+      Fix: Query-string URLs in sitemaps often signal parameter crawl traps. Prefer clean canonical URLs.
+  [WARNING] Sitemap URL uses http:// on an https site — count 1
+      http://example.test/old-http-page — Sitemap URL uses http:// while the site origin is https://
+      Fix: List the https:// version — http entries on an https site split signals and can index the wrong scheme.
+  [WARNING] lastmod is not a valid W3C date — count 1
+      https://example.test/bad-meta — lastmod "not-a-date" is not a valid W3C date
+      Fix: Use W3C datetime format (YYYY-MM-DD or a full timestamp) for lastmod.
+  [WARNING] changefreq outside the protocol vocabulary — count 1
+      https://example.test/bad-meta — changefreq "sometimes" is not in the protocol vocabulary
+      Fix: changefreq must be one of: always, hourly, daily, weekly, monthly, yearly, never.
+  [WARNING] priority outside 0.0–1.0 — count 1
+      https://example.test/bad-meta — priority "1.7" is not a number in 0.0–1.0
+      Fix: priority must be a number from 0.0 to 1.0.
+  [INFO] Crawl-delay present (ignored by Google; honored by some crawlers) — count 1
+      * — Crawl-delay: 10 for * — Google ignores Crawl-delay; some other crawlers honor it
+  [INFO] lastmod older than 2 years (stale signal) — count 1
+      https://example.test/stale-page — lastmod 2020-01-15 is more than 2 years before 2026-12-02
+      Fix: If these pages changed, refresh lastmod; if they truly are untouched for 2+ years, the stale flag is informational only.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -3  Sitemap: line is not an absolute URL (1 × 3, cap 6)
+  -4  Sitemap <loc> is not an absolute URL (1 × 4, cap 16)
+  -4  Sitemap <loc> points to a different host (1 × 4, cap 16)
+  -10  Sitemap URL is blocked by robots.txt (2 × 5, cap 25)
+  -2  Duplicate sitemap URLs (extra occurrences) (1 × 2, cap 10)
+  -3  lastmod dated in the future (1 × 3, cap 9)
+  -2  lastmod is not a valid W3C date (1 × 2, cap 6)
+  -1  lastmod older than 2 years (stale signal) (1 × 1, cap 5)
+  -1  changefreq outside the protocol vocabulary (1 × 1, cap 4)
+  -1  priority outside 0.0–1.0 (1 × 1, cap 4)
+  -2  Sitemap URL carries a query string (crawl-trap risk) (1 × 2, cap 8)
+  -3  Sitemap URL uses http:// on an https site (1 × 3, cap 9)
+  -0  Crawl-delay present (ignored by Google; honored by some crawlers) (1 × 0, cap 0)
+  Total deducted: 36 → Score 64/100
+
+VERDICT: Critical findings present (exit 1). Fix the critical items first — they directly block or waste indexing.

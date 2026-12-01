@@ -1,0 +1,39 @@
+SITEMAP & ROBOTS AUDIT — https://www.agensi.io
+Mode: live | Reference date: 2026-12-01 | Auditor v1.0.0
+
+SCORE: 100/100
+Findings: 0 critical, 0 warning, 0 info
+
+ROBOTS.TXT
+  Found: yes (HTTP 200) — https://www.agensi.io/robots.txt
+  Groups: 1 | Allow/Disallow rules: 13 | Sitemap: lines: 1
+    - *: Allow: /; Allow: /dashboard/submit; Disallow: /admin; Disallow: /admin/; Disallow: /dashboard; Disallow: /dashboard/; Disallow: /auth; Disallow: /reset-password; Disallow: /api/; Disallow: /download/; Disallow: /skill/; Allow: /skills?search=; Disallow: /skills?q=
+    Sitemap: https://www.agensi.io/sitemap.xml
+
+SITEMAPS
+  - https://www.agensi.io/sitemap.xml: root <sitemapindex> (sitemapindex), well-formed: yes, entries: 6, headroom to 50,000 limit: 49994, fetched in 21711 ms
+  - https://www.agensi.io/sitemap-skills.xml: root <urlset> (urlset), well-formed: yes, entries: 35380, headroom to 50,000 limit: 14620, fetched in 23355 ms
+  - https://www.agensi.io/sitemap-learn.xml: root <urlset> (urlset), well-formed: yes, entries: 462, headroom to 50,000 limit: 49538, fetched in 20546 ms
+  - https://www.agensi.io/sitemap-creators.xml: root <urlset> (urlset), well-formed: yes, entries: 6195, headroom to 50,000 limit: 43805, fetched in 23393 ms
+  - https://www.agensi.io/sitemap-bundles.xml: root <urlset> (urlset), well-formed: yes, entries: 684, headroom to 50,000 limit: 49316, fetched in 21707 ms
+  - https://www.agensi.io/sitemap-pages.xml: root <urlset> (urlset), well-formed: yes, entries: 826, headroom to 50,000 limit: 49174, fetched in 23104 ms
+  - https://www.agensi.io/sitemap-tools.xml: root <urlset> (urlset), well-formed: yes, entries: 40, headroom to 50,000 limit: 49960, fetched in 748 ms
+  URL entries total: 43587 | Unique URLs: 43587 | Duplicate extra occurrences: 0
+
+CROSS-CHECKS (sitemap vs robots)
+  Blocked by robots for * : 0
+  Blocked by robots for Googlebot: 0
+  Blocked for at least one of them (distinct URLs): 0
+  Relative/invalid <loc>: 0 | Off-host <loc>: 0 | Missing <loc>: 0
+  Query-string URLs: 0 | Non-HTTPS URLs: 0
+  lastmod — future: 0, stale (>2y): 0, invalid: 0
+  changefreq invalid: 0 | priority invalid: 0
+
+FINDINGS
+  None. Clean audit.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  No deductions.
+  Total deducted: 0 → Score 100/100
+
+VERDICT: No critical findings (exit 0). Address warnings to tighten crawl efficiency.

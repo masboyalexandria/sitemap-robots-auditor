@@ -1,0 +1,33 @@
+SITEMAP & ROBOTS AUDIT — https://masboyalexandria.hashnode.dev
+Mode: live | Reference date: 2026-12-01 | Auditor v1.0.0
+
+SCORE: 100/100
+Findings: 0 critical, 0 warning, 0 info
+
+ROBOTS.TXT
+  Found: yes (HTTP 200) — https://masboyalexandria.hashnode.dev/robots.txt
+  Groups: 1 | Allow/Disallow rules: 1 | Sitemap: lines: 1
+    - *: Allow: /
+    Sitemap: https://masboyalexandria.hashnode.dev/sitemap.xml
+
+SITEMAPS
+  - https://masboyalexandria.hashnode.dev/sitemap.xml: root <urlset> (urlset), well-formed: yes, entries: 5, headroom to 50,000 limit: 49995, fetched in 567 ms
+  URL entries total: 5 | Unique URLs: 5 | Duplicate extra occurrences: 0
+
+CROSS-CHECKS (sitemap vs robots)
+  Blocked by robots for * : 0
+  Blocked by robots for Googlebot: 0
+  Blocked for at least one of them (distinct URLs): 0
+  Relative/invalid <loc>: 0 | Off-host <loc>: 0 | Missing <loc>: 0
+  Query-string URLs: 0 | Non-HTTPS URLs: 0
+  lastmod — future: 0, stale (>2y): 0, invalid: 0
+  changefreq invalid: 0 | priority invalid: 0
+
+FINDINGS
+  None. Clean audit.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  No deductions.
+  Total deducted: 0 → Score 100/100
+
+VERDICT: No critical findings (exit 0). Address warnings to tighten crawl efficiency.
